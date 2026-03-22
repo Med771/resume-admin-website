@@ -1,0 +1,105 @@
+/* Контент из Markdown */
+.md-body {
+  font-size: 0.95rem;
+}
+
+.md-body h1,
+.md-body h2,
+.md-body h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.65rem;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.md-body h1 {
+  font-size: 1.35rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+}
+
+.md-body h2 {
+  font-size: 1.15rem;
+  color: #cbd5e1;
+}
+
+.md-body h3 {
+  font-size: 1.02rem;
+}
+
+.md-body p {
+  margin: 0.65rem 0;
+  color: var(--muted);
+}
+
+.md-body p strong {
+  color: var(--text);
+}
+
+.md-body code {
+  font-family: ui-monospace, 'Cascadia Code', monospace;
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.md-body pre {
+  background: #0a0e14;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+}
+
+.md-body pre code {
+  background: none;
+  padding: 0;
+}
+
+.md-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin: 1rem 0;
+}
+
+.md-body th,
+.md-body td {
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.65rem;
+  text-align: left;
+}
+
+.md-body th {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--text);
+}
+
+.md-body tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.md-body hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+.md-body ul {
+  margin: 0.5rem 0;
+  padding-left: 1.35rem;
+  color: var(--muted);
+}
+
+.md-body blockquote {
+  margin: 0.75rem 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+.md-loading {
+  color: var(--muted);
+}

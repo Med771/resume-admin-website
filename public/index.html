@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Админка — API</title>
+    <link rel="stylesheet" href="/css/common.css" />
+  </head>
+  <body data-page="panel">
+    <div class="layout layout-wide">
+      <aside class="sidebar">
+        <div class="brand">Resume Admin</div>
+        <nav class="nav">
+          <a href="/index.html" class="active">Панель API</a>
+          <a href="/dto.html">DTO</a>
+          <a href="/api-docs.html">Доки</a>
+        </nav>
+      </aside>
+      <main class="main-wide">
+        <h1>Панель API</h1>
+        <p class="lead">
+          Все запросы к API идут <strong>через эту админку</strong> (без прямых вызовов из браузера на другой адрес — так устроена безопасность).
+          Укажите URL API бэкенда — на этом же компьютере или на <strong>другом сервере</strong>, например <code>https://api.company.ru</code> — и нажмите «Сохранить».
+        </p>
+
+        <div class="panel">
+          <h2 class="h2-tight">Адрес API бэкенда</h2>
+          <p class="hint">
+            Если бэкенд на <strong>другом сервере</strong>, вставьте полный URL с протоколом (<code>https://…</code>).
+            Без слэша в конце. Если не подключается, попробуйте IP вместо имени хоста.
+          </p>
+          <label for="server-backend-url">URL API (пример: https://api.example.com или http://192.168.1.10:8080)</label>
+          <input type="url" id="server-backend-url" placeholder="https://api.example.com" autocomplete="off" />
+          <div class="row">
+            <button type="button" id="btn-save-backend">Сохранить на сервере админки</button>
+            <button type="button" id="btn-proxy-status" class="secondary">Проверить связь</button>
+          </div>
+          <p id="backend-msg" class="status-msg"></p>
+          <p class="mono small" id="backend-effective"></p>
+        </div>
+
+        <div class="panel panel-simple">
+          <h2 class="h2-tight">Простой режим</h2>
+          <p class="hint">
+            Выберите действие — появятся понятные поля. Нажмите «Получить данные» или «Выполнить». Результат покажем таблицей или списком.
+            Часть операций требует <strong>входа администратора</strong> (см. блок ниже).
+          </p>
+          <div class="field">
+            <label for="simple-scenario">Что сделать</label>
+            <select id="simple-scenario"></select>
+          </div>
+          <p id="simple-hint" class="hint simple-scenario-hint"></p>
+          <div id="simple-fields" class="simple-fields"></div>
+          <div class="row">
+            <button type="button" id="btn-simple-run" class="btn-primary">Получить данные / выполнить</button>
+          </div>
+          <div id="simple-result" class="simple-result"></div>
+        </div>
+
+        <div class="panel">
+          <h2 class="h2-tight">Вход (для разделов «только админ»)</h2>
+          <p class="hint">После входа cookie сохраняется в браузере для этой страницы админки.</p>
+          <form id="login-form" class="form-row">
+            <div>
+              <label for="username">Логин</label>
+              <input type="text" id="username" name="username" autocomplete="username" />
+            </div>
+            <div>
+              <label for="password">Пароль</label>
+              <input type="password" id="password" name="password" autocomplete="current-password" />
+            </div>
+            <div class="row" style="margin-top: 1.25rem">
+              <button type="submit">Войти</button>
+              <button type="button" id="logout-btn" class="secondary">Выйти</button>
+              <button type="button" id="refresh-btn" class="secondary">Обновить токен</button>
+            </div>
+          </form>
+          <p id="login-msg" class="status-msg"></p>
+        </div>
+
+        <details class="panel panel-api details-advanced">
+          <summary class="summary-advanced">Расширенный режим (JSON, любой эндпоинт)</summary>
+          <p class="hint">Для разработчиков: сырой запрос с телом JSON.</p>
+          <div class="api-split">
+            <div class="ep-side">
+              <input type="search" id="ep-search" class="ep-search" placeholder="Поиск по списку…" autocomplete="off" />
+              <div id="ep-catalog" class="ep-catalog"></div>
+            </div>
+            <div class="ep-workspace">
+              <div class="field-row">
+                <div class="field">
+                  <label for="req-method">Метод</label>
+                  <select id="req-method">
+                    <option>GET</option>
+                    <option>POST</option>
+                    <option>PUT</option>
+                    <option>PATCH</option>
+                    <option>DELETE</option>
+                  </select>
+                </div>
+                <div class="field field-grow">
+                  <label for="req-path">Путь</label>
+                  <input type="text" id="req-path" class="mono" spellcheck="false" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="req-query">Query (без ?)</label>
+                <input type="text" id="req-query" class="mono" placeholder="page=0&size=20" spellcheck="false" />
+              </div>
+              <div id="path-params-wrap" class="path-params hidden">
+                <span class="label-like">Параметры пути</span>
+                <div id="path-params" class="path-params-grid"></div>
+              </div>
+              <div id="multipart-wrap" class="hidden">
+                <label for="req-file">Файл</label>
+                <input type="file" id="req-file" />
+              </div>
+              <div id="body-wrap">
+                <label for="req-body">Тело (JSON)</label>
+                <textarea id="req-body" class="code" rows="12" spellcheck="false"></textarea>
+              </div>
+              <div class="row">
+                <button type="button" id="btn-send">Отправить</button>
+                <span id="send-hint" class="hint-inline"></span>
+              </div>
+              <div class="response-box">
+                <div class="response-head">
+                  <span>Ответ</span>
+                  <strong id="resp-status" class="mono"></strong>
+                </div>
+                <pre id="resp-out" class="resp-pre mono"></pre>
+              </div>
+            </div>
+          </div>
+        </details>
+      </main>
+    </div>
+    <script src="/js/admin.js" defer></script>
+  </body>
+</html>
